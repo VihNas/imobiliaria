@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: imobiliaria
+  datasource:
+    url: jdbc:postgresql://localhost:5432/imobiliaria-db
+    username: postgres
+    password: v03i12c24
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        current_session_context_class: thread
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
