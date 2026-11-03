@@ -1,6 +1,7 @@
 package com.example.imobiliaria.models;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,6 +9,7 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "TB_CONTRATO")
@@ -38,4 +40,8 @@ public class ContratoModel implements Serializable {
     @ManyToOne
     @JoinColumn(name = "imovel", foreignKey = @ForeignKey(name = "FK_IMOVEL"), nullable = false)
     private ImovelModel imovel;
+
+    @JsonIgnoreProperties("contrato")
+    @OneToMany(mappedBy = "contrato", fetch = FetchType.LAZY)
+    private List<PagamentoModel> pagamentos;
 }

@@ -1,11 +1,13 @@
 
 package com.example.imobiliaria.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Entity
 @Table(
@@ -40,4 +42,12 @@ public class ClienteModel implements Serializable {
 
     @Column(nullable = false, length = 15)
     private String telefone;
+
+    @JsonIgnoreProperties("proprietario")
+    @OneToMany(mappedBy = "proprietario", fetch = FetchType.LAZY)
+    private List<ImovelModel> imoveis;
+
+    @JsonIgnoreProperties("inquilino")
+    @OneToMany(mappedBy = "inquilino", fetch = FetchType.LAZY)
+    private List<ContratoModel> contratos;
 }
