@@ -4,6 +4,7 @@ import com.example.imobiliaria.models.ImovelModel;
 import com.example.imobiliaria.models.StatusImovelEnum;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
@@ -20,7 +21,7 @@ public record ImovelDto (
     String tipoImovel,
 
     @NotNull(message = "Valor is required.")
-    @Size(max = 50, message = "Valor must be positive.")
+    @Positive(message = "Valor must be positive.")
     BigDecimal valor,
 
     @NotNull (message = "Status is required.")
