@@ -191,13 +191,9 @@ Content-Type: application/json
   }
 }
 
-###
-
 ### Consultar imóvel 4 para conferir se ficou ALUGADO
 GET http://localhost:8080/v1/imovel/4
 Content-Type: application/json
-
-###
 
 ### Tentar cadastrar outro contrato para o imóvel alugado (409)
 POST http://localhost:8080/v1/contrato
@@ -216,7 +212,6 @@ Content-Type: application/json
   }
 }
 
-###
 
 ### Tentar alugar o próprio imóvel (422)
 POST http://localhost:8080/v1/contrato
@@ -235,9 +230,7 @@ Content-Type: application/json
   }
 }
 
-###
-
-### Tentar cadastrar contrato com imóvel inexistente (404)
+### Tentar cadastrar contrato com imóvel inexistente
 POST http://localhost:8080/v1/contrato
 Content-Type: application/json
 
@@ -256,4 +249,22 @@ Content-Type: application/json
 
 ### Buscar inquilino pelo ID
 GET http://localhost:8080/v1/cliente/2
+Content-Type: application/json
+
+
+### Buscar contrato pelo ID
+GET http://localhost:8080/v1/contrato/3
+Content-Type: application/json
+
+
+### Buscar contrato inexistente
+GET http://localhost:8080/v1/contrato/999
+Content-Type: application/json
+
+### Listar todos os contratos
+GET http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+### Listar contratos com 2 registros por página
+GET http://localhost:8080/v1/contrato?size=2&page=0
 Content-Type: application/json
