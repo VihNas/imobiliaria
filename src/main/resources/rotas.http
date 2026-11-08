@@ -31,3 +31,20 @@ Content-Type: application/json
   "endereco": "Rua das Flores, 123",
   "telefone": "67999999999"
 }
+
+### Busca cliente pelo ID
+GET http://localhost:8080/v1/cliente/1
+Content-Type: application/json
+
+### Busca cliente inexistente (erro 404)
+GET http://localhost:8080/v1/cliente/999
+Content-Type: application/json
+
+### Lista todos os clientes
+GET http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+
+### Lista clientes com 2 registros por página
+GET http://localhost:8080/v1/cliente?size=2&page=0
+Content-Type: application/json
