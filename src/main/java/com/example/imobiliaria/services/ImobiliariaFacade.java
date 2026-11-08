@@ -1,5 +1,6 @@
 package com.example.imobiliaria.services;
 
+import com.example.imobiliaria.exceptions.AutolocacaoException;
 import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
 import com.example.imobiliaria.models.*;
 import org.springframework.data.domain.Page;
@@ -64,6 +65,9 @@ public class ImobiliariaFacade {
         var imovel = imovelOptional.get();
         if (imovel.getStatus() != StatusImovelEnum.DISPONIVEL) {
             throw new ImovelIndisponivelException("Imóvel não está disponível para contrato.");
+        }
+        if (imovel.getProprietario().getId().equals(contratoModel.getInquilino().getId())) {
+            throw new AutolocacaoException("O inquilino não pode ser o proprietário do imóvel.");
         }
         return contratoService.save(contratoModel);
     }
