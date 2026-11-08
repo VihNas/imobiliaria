@@ -1,0 +1,34 @@
+package com.example.imobiliaria.handlers;
+
+import com.example.imobiliaria.dtos.StandardErrorMessageDto;
+import com.example.imobiliaria.exceptions.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import java.util.Date;
+
+@ControllerAdvice
+public class ImobiliariaExceptionHandler extends ResponseEntityExceptionHandler {
+    //Essas exceções usam 409 pq representam conflitos com os dados ou estados atuais
+    @ExceptionHandler({
+            AlreadyExistsException.class,
+            ConflitoVigenciaException.class,
+            ImovelIndisponivelException.class,
+            ContratoEncerradoException.class,
+            PagamentoJaRealizadoException.class
+    })
+    public ResponseEntity<StandardErrorMessageDto> handleConflictException(RuntimeException e) {
+        StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.CONFLICT.value(), e.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT);
+    }
+    //trata a tentativa de autolocação(422)
+    @ExceptionHandler(AutolocacaoException.class)
+    public ResponseEntity<StandardErrorMessageDto> handleAutolocacaoException(AutolocacaoException e) {
+        StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.UNPROCESSABLE_ENTITY.value(), e.getMessage());
+        //retorna 422, pq indica que uma regra de negócio foi violada
+        return new ResponseEntity<>(error, HttpStatus.UNPROCESSABLE_ENTITY);
+    }
+}
