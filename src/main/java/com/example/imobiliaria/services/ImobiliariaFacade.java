@@ -3,6 +3,7 @@ package com.example.imobiliaria.services;
 import com.example.imobiliaria.models.ClienteModel;
 import com.example.imobiliaria.models.ContratoModel;
 import com.example.imobiliaria.models.ImovelModel;
+import com.example.imobiliaria.models.PagamentoModel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -68,4 +69,17 @@ public class ImobiliariaFacade {
         return contratoService.findById(id);
     }
 
+    //Pagamento
+    public PagamentoModel pagamentoSave(PagamentoModel pagamentoModel) {
+        return pagamentoService.save(pagamentoModel);
+    }
+    public void pagamentoDelete(PagamentoModel pagamentoModel) {
+        pagamentoService.delete(pagamentoModel);
+    }
+    public Page<PagamentoModel> pagamentoFindAll(Pageable pageable) {
+        return pagamentoService.findAll(pageable);
+    }
+    public Optional<PagamentoModel> pagamentoFindById(Long id) {
+        return pagamentoService.findById(id);
+    }
 }
