@@ -119,6 +119,14 @@ public class ImobiliariaFacade {
 
     //Pagamento
     public PagamentoModel pagamentoSave(PagamentoModel pagamentoModel) {
+        var contratoOptional = contratoService.findById(pagamentoModel.getContrato().getId());
+        if (contratoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrato não encontrado");
+        }
+        var contrato = contratoOptional.get();
+        if (contrato.getStatus() == StatusContratoEnum.ENCERRADO) {
+            throw new ContratoEncerradoException("Não é possível registrar pagamento em um contrato encerrado.");
+        }
         return pagamentoService.save(pagamentoModel);
     }
     public void pagamentoDelete(PagamentoModel pagamentoModel) {
