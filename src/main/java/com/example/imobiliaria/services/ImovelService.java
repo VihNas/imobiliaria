@@ -21,8 +21,8 @@ public class ImovelService {
 
     @Transactional
     public ImovelModel save(ImovelModel imovelModel) {
-        if (imovelRepository.existsByEndereco(imovelModel.getEndereco())) {
-            throw new AlreadyExistsException("Imóvel já cadastrado com este endereço.");
+        if (imovelModel.getId() == null && imovelRepository.existsByEndereco(imovelModel.getEndereco())) {
+            throw new AlreadyExistsException("Já existe um imóvel cadastrado neste endereço");
         }
 
         return imovelRepository.save(imovelModel);
