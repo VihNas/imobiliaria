@@ -154,3 +154,9 @@ Content-Type: application/json
     "id": 1
   }
 }
+
+### Deletar imóvel descartável
+DELETE http://localhost:8080/v1/imovel/1
+
+### Deletar imóvel inexistente
+DELETE http://localhost:8080/v1/imovel/333
