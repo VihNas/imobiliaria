@@ -70,3 +70,47 @@ DELETE http://localhost:8080/v1/cliente/2
 
 ### Deletar cliente inexistente
 DELETE http://localhost:8080/v1/cliente/333
+
+
+
+### Cadastrar imovel
+POST http://localhost:8080/v1/imovel
+Content-Type: application/json
+
+{
+  "endereco": "Rua das Palmeiras, 100",
+  "tipoImovel": "Casa",
+  "valor": 1500.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
+
+### Cadastrar imóvel duplicado
+POST http://localhost:8080/v1/imovel
+Content-Type: application/json
+
+{
+  "endereco": "Rua das Palmeiras, 100",
+  "tipoImovel": "Casa",
+  "valor": 1500.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
+
+
+###Cadastrar imóvel sem valor
+POST http://localhost:8080/v1/imovel
+Content-Type: application/json
+
+{
+  "endereco": "Rua dos Ipês, 200",
+  "tipoImovel": "Apartamento",
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
