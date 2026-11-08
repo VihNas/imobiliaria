@@ -46,4 +46,19 @@ public class ImovelController {
             @PageableDefault(page =0, size=10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         return ResponseEntity.status(HttpStatus.OK).body(imobiliariaFacade.imovelFindAll(pageable));
     }
+
+    // Atualizar imovel
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updateImovel(@PathVariable Long id, @RequestBody @Valid ImovelDto imovelDto) {
+        var imovelOptional = imobiliariaFacade.imovelFindById(id);
+        if (imovelOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel not found");
+        }
+
+        ImovelModel imovelModel= imovelDto.toModel();
+        imovelModel.setId(id);
+        ImovelModel imovelAtualizado = imobiliariaFacade.imovelSave(imovelModel);
+
+        return ResponseEntity.status(HttpStatus.OK).body(imovelAtualizado);
+    }
 }

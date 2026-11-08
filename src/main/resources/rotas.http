@@ -125,3 +125,32 @@ Content-Type: application/json
 ### Listar todos os imóveis
 GET http://localhost:8080/v1/imovel
 Content-Type: application/json
+
+
+### Atualizar imóvel
+PUT http://localhost:8080/v1/imovel/1
+Content-Type: application/json
+
+{
+  "endereco": "Rua das Palmeiras, 100",
+  "tipoImovel": "Casa",
+  "valor": 1800.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
+
+### Atualizar imóvel inexistente
+PUT http://localhost:8080/v1/imovel/999
+Content-Type: application/json
+
+{
+  "endereco": "Rua dos Ipês, 200",
+  "tipoImovel": "Apartamento",
+  "valor": 1200.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
