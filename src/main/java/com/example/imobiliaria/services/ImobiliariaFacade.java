@@ -67,26 +67,36 @@ public class ImobiliariaFacade {
         if (imovelOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel not found.");
         }
+
         var imovel = imovelOptional.get();
         if (imovel.getStatus() != StatusImovelEnum.DISPONIVEL) {
             throw new ImovelIndisponivelException("Imóvel não está disponível para contrato.");
         }
-        if (imovel.getProprietario().getId().equals(contratoModel.getInquilino().getId())) {
+
+        var inquilinoOptional = clienteService.findById(contratoModel.getInquilino().getId());
+        if (inquilinoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Inquilino not found.");
+        }
+
+        var inquilino = inquilinoOptional.get();
+        if (imovel.getProprietario().getId().equals(inquilino.getId())) {
             throw new AutolocacaoException("O inquilino não pode ser o proprietário do imóvel.");
         }
+
         if (contratoService.existsConflitoVigencia(
                 imovel.getId(),
                 StatusContratoEnum.ATIVO,
                 contratoModel.getDataFim(),
                 contratoModel.getDataInicio())) {
-
-            throw new ConflitoVigenciaException(
-                    "Já existe contrato ativo para este imóvel no período informado."
-            );
+            throw new ConflitoVigenciaException("Já existe contrato ativo para este imóvel no período informado.");
         }
-        var contratoSalvo= contratoService.save(contratoModel);
+
+        contratoModel.setImovel(imovel);
+        contratoModel.setInquilino(inquilino);
+        var contratoSalvo = contratoService.save(contratoModel);
         imovel.setStatus(StatusImovelEnum.ALUGADO);
         imovelService.save(imovel);
+
         return contratoSalvo;
     }
     @Transactional

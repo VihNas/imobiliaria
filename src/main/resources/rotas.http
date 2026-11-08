@@ -10,6 +10,18 @@ Content-Type: application/json
   "telefone": "67999999998"
 }
 
+### Cadastrar cliente para ser inquilino
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "João",
+  "documento": "98765432100",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua Nova, 200",
+  "telefone": "67999999999"
+}
+
 ### Cadastro duplicado
 POST http://localhost:8080/v1/cliente
 Content-Type: application/json
@@ -160,3 +172,88 @@ DELETE http://localhost:8080/v1/imovel/1
 
 ### Deletar imóvel inexistente
 DELETE http://localhost:8080/v1/imovel/333
+
+
+### Cadastrar contrato válido (201)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-11-10",
+  "dataFim": "2027-11-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 4
+  },
+  "imovel": {
+    "id": 4
+  }
+}
+
+###
+
+### Consultar imóvel 4 para conferir se ficou ALUGADO
+GET http://localhost:8080/v1/imovel/4
+Content-Type: application/json
+
+###
+
+### Tentar cadastrar outro contrato para o imóvel alugado (409)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2027-12-01",
+  "dataFim": "2028-12-01",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 4
+  }
+}
+
+###
+
+### Tentar alugar o próprio imóvel (422)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2027-12-01",
+  "dataFim": "2028-12-01",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 1
+  },
+  "imovel": {
+    "id": 4
+  }
+}
+
+###
+
+### Tentar cadastrar contrato com imóvel inexistente (404)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2027-12-01",
+  "dataFim": "2028-12-01",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 999
+  }
+}
+
+### Buscar inquilino pelo ID
+GET http://localhost:8080/v1/cliente/2
+Content-Type: application/json
