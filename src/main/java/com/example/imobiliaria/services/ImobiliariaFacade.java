@@ -2,6 +2,7 @@ package com.example.imobiliaria.services;
 
 import com.example.imobiliaria.exceptions.AutolocacaoException;
 import com.example.imobiliaria.exceptions.ConflitoVigenciaException;
+import com.example.imobiliaria.exceptions.ContratoEncerradoException;
 import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
 import com.example.imobiliaria.models.*;
 import org.springframework.transaction.annotation.Transactional;
@@ -84,6 +85,25 @@ public class ImobiliariaFacade {
         }
         var contratoSalvo= contratoService.save(contratoModel);
         imovel.setStatus(StatusImovelEnum.ALUGADO);
+        imovelService.save(imovel);
+        return contratoSalvo;
+    }
+    @Transactional
+    public ContratoModel contratoEncerrar(Long id) {
+        var contratoOptional= contratoService.findById(id);
+
+        if (contratoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrato não encontrado");
+        }
+
+        var contrato = contratoOptional.get();
+        if (contrato.getStatus() == StatusContratoEnum.ENCERRADO) {
+            throw new ContratoEncerradoException("Esse contrato já está encerrado");
+        }
+        contrato.setStatus(StatusContratoEnum.ENCERRADO);
+        var contratoSalvo = contratoService.save(contrato);
+        var imovel = contrato.getImovel();
+        imovel.setStatus(StatusImovelEnum.DISPONIVEL);
         imovelService.save(imovel);
         return contratoSalvo;
     }
