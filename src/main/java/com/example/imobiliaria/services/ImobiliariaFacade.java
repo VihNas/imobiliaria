@@ -1,6 +1,7 @@
 package com.example.imobiliaria.services;
 
 import com.example.imobiliaria.models.ClienteModel;
+import com.example.imobiliaria.models.ImovelModel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -24,10 +25,10 @@ public class ImobiliariaFacade {
         this.imovelService = imovelService;
         this.contratoService = contratoService;
     }
+    //Cliente
     public ClienteModel clienteSave(ClienteModel clienteModel) {
         return clienteService.save(clienteModel);
     }
-
     public void clienteDelete(ClienteModel clienteModel) {
         clienteService.delete(clienteModel);
     }
@@ -37,4 +38,19 @@ public class ImobiliariaFacade {
     public Optional<ClienteModel> clienteFindById(Long id) {
         return clienteService.findById(id);
     }
+
+    //Imovel
+    public ImovelModel imovelSave(ImovelModel imovelModel) {
+        return imovelService.save(imovelModel);
+    }
+    public void imovelDelete(ImovelModel imovelModel) {
+        imovelService.delete(imovelModel);
+    }
+    public Page<ImovelModel> imovelFindAll(Pageable pageable) {
+        return imovelService.findAll(pageable);
+    }
+    public Optional<ImovelModel> imovelFindById(Long id) {
+        return imovelService.findById(id);
+    }
+
 }
