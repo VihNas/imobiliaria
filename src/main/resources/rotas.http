@@ -101,7 +101,6 @@ Content-Type: application/json
   }
 }
 
-
 ###Cadastrar imóvel sem valor
 POST http://localhost:8080/v1/imovel
 Content-Type: application/json
@@ -114,3 +113,15 @@ Content-Type: application/json
     "id": 1
   }
 }
+
+### Buscar imóvel pelo ID
+GET http://localhost:8080/v1/imovel/1
+Content-Type: application/json
+
+### Buscar imóvel inexistente
+GET http://localhost:8080/v1/imovel/999
+Content-Type: application/json
+
+### Listar todos os imóveis
+GET http://localhost:8080/v1/imovel
+Content-Type: application/json
