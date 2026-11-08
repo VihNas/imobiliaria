@@ -1,6 +1,7 @@
 package com.example.imobiliaria.services;
 
 import com.example.imobiliaria.models.ClienteModel;
+import com.example.imobiliaria.models.ContratoModel;
 import com.example.imobiliaria.models.ImovelModel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -51,6 +52,20 @@ public class ImobiliariaFacade {
     }
     public Optional<ImovelModel> imovelFindById(Long id) {
         return imovelService.findById(id);
+    }
+
+    //Contrato
+    public ContratoModel contratoSave(ContratoModel contratoModel) {
+        return contratoService.save(contratoModel);
+    }
+    public void contratoDelete(ContratoModel contratoModel) {
+        contratoService.delete(contratoModel);
+    }
+    public Page<ContratoModel> contratoFindAll(Pageable pageable) {
+        return contratoService.findAll(pageable);
+    }
+    public Optional<ContratoModel> contratoFindById(Long id) {
+        return contratoService.findById(id);
     }
 
 }
