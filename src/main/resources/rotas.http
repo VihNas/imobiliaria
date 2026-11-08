@@ -268,3 +268,20 @@ Content-Type: application/json
 ### Listar contratos com 2 registros por página
 GET http://localhost:8080/v1/contrato?size=2&page=0
 Content-Type: application/json
+
+
+### Encerrar contrato
+PUT http://localhost:8080/v1/contrato/3/encerrar
+Content-Type: application/json
+
+### Consultar imóvel para conferir se voltou a DISPONIVEL
+GET http://localhost:8080/v1/imovel/4
+Content-Type: application/json
+
+### Tentar encerrar novamente o mesmo contrato
+PUT http://localhost:8080/v1/contrato/3/encerrar
+Content-Type: application/json
+
+### Tentar encerrar contrato inexistente
+PUT http://localhost:8080/v1/contrato/999/encerrar
+Content-Type: application/json

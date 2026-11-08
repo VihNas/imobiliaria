@@ -47,4 +47,11 @@ public class ContratoController {
             @PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         return ResponseEntity.status(HttpStatus.OK).body(imobiliariaFacade.contratoFindAll(pageable));
     }
+
+    // Encerrar contrato
+    @PutMapping("/{id}/encerrar")
+    public ResponseEntity<Object> encerrarContrato(@PathVariable Long id) {
+        ContratoModel contratoEncerrado = imobiliariaFacade.contratoEncerrar(id);
+        return ResponseEntity.status(HttpStatus.OK).body(contratoEncerrado);
+    }
 }
