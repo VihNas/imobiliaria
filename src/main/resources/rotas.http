@@ -1,23 +1,13 @@
-### Cadastro sem endereço e telefone (erro 400)
-POST http://localhost:8080/v1/cliente
-Content-Type: application/json
-
-{
-  "name": "Vitória",
-  "documento": "12345678901",
-  "tipoPessoa": "PESSOA_FISICA"
-}
-
 ### Cadastro de cliente
 POST http://localhost:8080/v1/cliente
 Content-Type: application/json
 
 {
-  "name": "Vitória",
-  "documento": "12345678901",
+  "name": "Naomi",
+  "documento": "12234567890",
   "tipoPessoa": "PESSOA_FISICA",
-  "endereco": "Rua das Flores, 123",
-  "telefone": "67999999999"
+  "endereco": "Rua das Flores, 133",
+  "telefone": "67999999998"
 }
 
 ### Cadastro duplicado
@@ -73,3 +63,10 @@ Content-Type: application/json
   "endereco": "Rua Nova, 456",
   "telefone": "67988888888"
 }
+
+### Deletar cliente
+DELETE http://localhost:8080/v1/cliente/2
+
+
+### Deletar cliente inexistente
+DELETE http://localhost:8080/v1/cliente/333

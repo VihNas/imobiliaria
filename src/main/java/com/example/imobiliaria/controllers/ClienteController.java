@@ -60,4 +60,15 @@ public class ClienteController {
         ClienteModel clienteAtualizado = imobiliariaFacade.clienteSave(clienteModel);
         return ResponseEntity.status(HttpStatus.OK).body(clienteAtualizado);
     }
+
+    // Deletar cliente
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Object> deleteCliente(@PathVariable Long id) {
+        var clienteOptional= imobiliariaFacade.clienteFindById(id);
+        if (clienteOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente not found");
+        }
+        imobiliariaFacade.clienteDelete(clienteOptional.get());
+        return ResponseEntity.status(HttpStatus.OK).body("Cliente deleted successfully");
+    }
 }
