@@ -1,12 +1,12 @@
 package com.example.imobiliaria.services;
 
-import com.example.imobiliaria.models.ClienteModel;
-import com.example.imobiliaria.models.ContratoModel;
-import com.example.imobiliaria.models.ImovelModel;
-import com.example.imobiliaria.models.PagamentoModel;
+import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
+import com.example.imobiliaria.models.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -57,6 +57,14 @@ public class ImobiliariaFacade {
 
     //Contrato
     public ContratoModel contratoSave(ContratoModel contratoModel) {
+        var imovelOptional = imovelService.findById(contratoModel.getImovel().getId());
+        if (imovelOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel not found.");
+        }
+        var imovel = imovelOptional.get();
+        if (imovel.getStatus() != StatusImovelEnum.DISPONIVEL) {
+            throw new ImovelIndisponivelException("Imóvel não está disponível para contrato.");
+        }
         return contratoService.save(contratoModel);
     }
     public void contratoDelete(ContratoModel contratoModel) {
