@@ -4,6 +4,7 @@ import com.example.imobiliaria.exceptions.AutolocacaoException;
 import com.example.imobiliaria.exceptions.ConflitoVigenciaException;
 import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
 import com.example.imobiliaria.models.*;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -58,6 +59,7 @@ public class ImobiliariaFacade {
     }
 
     //Contrato
+    @Transactional
     public ContratoModel contratoSave(ContratoModel contratoModel) {
         var imovelOptional = imovelService.findById(contratoModel.getImovel().getId());
         if (imovelOptional.isEmpty()) {
@@ -80,7 +82,10 @@ public class ImobiliariaFacade {
                     "Já existe contrato ativo para este imóvel no período informado."
             );
         }
-        return contratoService.save(contratoModel);
+        var contratoSalvo= contratoService.save(contratoModel);
+        imovel.setStatus(StatusImovelEnum.ALUGADO);
+        imovelService.save(imovel);
+        return contratoSalvo;
     }
     public void contratoDelete(ContratoModel contratoModel) {
         contratoService.delete(contratoModel);
