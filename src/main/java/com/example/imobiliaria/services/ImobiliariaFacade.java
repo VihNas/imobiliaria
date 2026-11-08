@@ -1,9 +1,6 @@
 package com.example.imobiliaria.services;
 
-import com.example.imobiliaria.exceptions.AutolocacaoException;
-import com.example.imobiliaria.exceptions.ConflitoVigenciaException;
-import com.example.imobiliaria.exceptions.ContratoEncerradoException;
-import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
+import com.example.imobiliaria.exceptions.*;
 import com.example.imobiliaria.models.*;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
@@ -11,6 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import com.example.imobiliaria.exceptions.PagamentoJaRealizadoException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
 
 import java.util.Optional;
 
@@ -128,6 +129,32 @@ public class ImobiliariaFacade {
             throw new ContratoEncerradoException("Não é possível registrar pagamento em um contrato encerrado.");
         }
         return pagamentoService.save(pagamentoModel);
+    }
+    @Transactional
+    public PagamentoModel pagamentoRegistrar(Long id){
+        var pagamentoOptional = pagamentoService.findById(id);
+        if (pagamentoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pagamento não encontrado");
+        }
+
+        var pagamento = pagamentoOptional.get();
+        if (pagamento.getStatus()== StatusPagamentoEnum.PAGO){
+            throw new PagamentoJaRealizadoException("Esse pagamento já foi realizado");
+        }
+
+        var contrato= pagamento.getContrato();
+        if(contrato.getStatus()== StatusContratoEnum.ENCERRADO){
+            throw new ContratoEncerradoException("Não é possível registrar pagamento em um contrato encerrado.");
+        }
+
+        pagamento.setDataPagamento(LocalDate.now());
+        if(pagamento.getDataPagamento().isAfter(pagamento.getDataVencimento())){
+            pagamento.setMulta(pagamento.getValor().multiply(BigDecimal.valueOf(0.02)).setScale(2, RoundingMode.HALF_UP));
+        } else{
+            pagamento.setMulta(BigDecimal.ZERO);
+        }
+        pagamento.setStatus(StatusPagamentoEnum.PAGO);
+        return pagamentoService.save(pagamento);
     }
     public void pagamentoDelete(PagamentoModel pagamentoModel) {
         pagamentoService.delete(pagamentoModel);
