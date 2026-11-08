@@ -1,0 +1,40 @@
+package com.example.imobiliaria.services;
+
+import com.example.imobiliaria.models.ClienteModel;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class ImobiliariaFacade {
+    final ClienteService clienteService;
+    final PagamentoService pagamentoService;
+    final ImovelService imovelService;
+    final ContratoService contratoService;
+
+    public ImobiliariaFacade(
+            ClienteService clienteService,
+            PagamentoService pagamentoService,
+            ImovelService imovelService,
+            ContratoService contratoService) {
+        this.clienteService = clienteService;
+        this.pagamentoService = pagamentoService;
+        this.imovelService = imovelService;
+        this.contratoService = contratoService;
+    }
+    public ClienteModel clienteSave(ClienteModel clienteModel) {
+        return clienteService.save(clienteModel);
+    }
+
+    public void clienteDelete(ClienteModel clienteModel) {
+        clienteService.delete(clienteModel);
+    }
+    public Page<ClienteModel> clienteFindAll(Pageable pageable) {
+        return clienteService.findAll(pageable);
+    }
+    public Optional<ClienteModel> clienteFindById(Long id) {
+        return clienteService.findById(id);
+    }
+}
