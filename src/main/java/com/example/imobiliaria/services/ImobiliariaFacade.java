@@ -1,6 +1,7 @@
 package com.example.imobiliaria.services;
 
 import com.example.imobiliaria.exceptions.AutolocacaoException;
+import com.example.imobiliaria.exceptions.ConflitoVigenciaException;
 import com.example.imobiliaria.exceptions.ImovelIndisponivelException;
 import com.example.imobiliaria.models.*;
 import org.springframework.data.domain.Page;
@@ -68,6 +69,16 @@ public class ImobiliariaFacade {
         }
         if (imovel.getProprietario().getId().equals(contratoModel.getInquilino().getId())) {
             throw new AutolocacaoException("O inquilino não pode ser o proprietário do imóvel.");
+        }
+        if (contratoService.existsConflitoVigencia(
+                imovel.getId(),
+                StatusContratoEnum.ATIVO,
+                contratoModel.getDataFim(),
+                contratoModel.getDataInicio())) {
+
+            throw new ConflitoVigenciaException(
+                    "Já existe contrato ativo para este imóvel no período informado."
+            );
         }
         return contratoService.save(contratoModel);
     }
