@@ -1,0 +1,33 @@
+### Cadastro sem endereço e telefone (erro 400)
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "Vitória",
+  "documento": "12345678901",
+  "tipoPessoa": "PESSOA_FISICA"
+}
+
+### Cadastro de cliente
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "Vitória",
+  "documento": "12345678901",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua das Flores, 123",
+  "telefone": "67999999999"
+}
+
+### Cadastro duplicado
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "Vitória",
+  "documento": "12345678901",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua das Flores, 123",
+  "telefone": "67999999999"
+}
