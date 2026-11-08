@@ -48,3 +48,28 @@ Content-Type: application/json
 ### Lista clientes com 2 registros por página
 GET http://localhost:8080/v1/cliente?size=2&page=0
 Content-Type: application/json
+
+
+### Atualizar cliente 1
+PUT http://localhost:8080/v1/cliente/1
+Content-Type: application/json
+
+{
+  "name": "Vitória",
+  "documento": "12345678901",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua Verde, 341",
+  "telefone": "67988888888"
+}
+
+### Atualizar cliente inexistente
+PUT http://localhost:8080/v1/cliente/999
+Content-Type: application/json
+
+{
+  "name": "Rafaela",
+  "documento": "12345678901",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua Nova, 456",
+  "telefone": "67988888888"
+}

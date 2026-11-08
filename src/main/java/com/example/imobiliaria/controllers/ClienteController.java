@@ -46,4 +46,18 @@ public class ClienteController {
     public ResponseEntity<Page<ClienteModel>> getAllClientes(@PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
         return ResponseEntity.status(HttpStatus.OK).body(imobiliariaFacade.clienteFindAll(pageable));
     }
+
+    // Atualizar cliente
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updateCliente(@PathVariable Long id, @RequestBody @Valid ClienteDto clienteDto) {
+        var clienteOptional = imobiliariaFacade.clienteFindById(id);
+        if (clienteOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente not found");
+        }
+
+        ClienteModel clienteModel = clienteDto.toModel();
+        clienteModel.setId(id);
+        ClienteModel clienteAtualizado = imobiliariaFacade.clienteSave(clienteModel);
+        return ResponseEntity.status(HttpStatus.OK).body(clienteAtualizado);
+    }
 }
