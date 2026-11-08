@@ -18,7 +18,7 @@ public class ClienteService {
 
     @Transactional
     public ClienteModel save(ClienteModel clienteModel) {
-        if (clienteRepository.existsByDocumento(clienteModel.getDocumento())) {
+        if (clienteModel.getId() == null && clienteRepository.existsByDocumento(clienteModel.getDocumento())) {
             throw new AlreadyExistsException("Cliente já cadastrado com este documento.");
         }
         return clienteRepository.save(clienteModel);
