@@ -17,11 +17,11 @@ public class ImobiliariaExceptionHandler extends ResponseEntityExceptionHandler 
             ConflitoVigenciaException.class,
             ImovelIndisponivelException.class,
             ContratoEncerradoException.class,
-            PagamentoJaRealizadoException.class,
-            PeriodoInvalidoException.class
+            PagamentoJaRealizadoException.class
     })
     public ResponseEntity<StandardErrorMessageDto> handleConflictException(RuntimeException e) {
-        StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.CONFLICT.value(), e.getMessage());
+        StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.CONFLICT.value(), e.getMessage()
+        );
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 
@@ -30,5 +30,12 @@ public class ImobiliariaExceptionHandler extends ResponseEntityExceptionHandler 
     public ResponseEntity<StandardErrorMessageDto> handleAutolocacaoException(AutolocacaoException e) {
         StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.UNPROCESSABLE_ENTITY.value(), e.getMessage());
         return new ResponseEntity<>(error, HttpStatus.UNPROCESSABLE_ENTITY);
+    }
+
+    // Retorna 400 porque as datas informadas estão incorretas
+    @ExceptionHandler(PeriodoInvalidoException.class)
+    public ResponseEntity<StandardErrorMessageDto> handlePeriodoInvalidoException(PeriodoInvalidoException e) {
+        StandardErrorMessageDto error= new StandardErrorMessageDto(new Date(), HttpStatus.BAD_REQUEST.value(), e.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 }
