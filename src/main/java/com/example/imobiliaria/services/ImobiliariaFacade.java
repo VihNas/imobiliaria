@@ -181,6 +181,30 @@ public class ImobiliariaFacade {
         return pagamentoService.save(pagamento);
     }
 
+    // Atualizar pagamento
+    @Transactional
+    public PagamentoModel pagamentoUpdate(Long id, PagamentoModel pagamentoModel) {
+        var pagamentoOptional = pagamentoService.findById(id);
+        if (pagamentoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pagamento não encontrado");
+        }
+        var pagamento = pagamentoOptional.get();
+        if (pagamento.getStatus() == StatusPagamentoEnum.PAGO) {
+            throw new PagamentoJaRealizadoException(
+                    "Não é possível atualizar um pagamento que já foi realizado"
+            );
+        }
+        if (pagamento.getContrato().getStatus() == StatusContratoEnum.ENCERRADO) {
+            throw new ContratoEncerradoException(
+                    "Não é possível atualizar um pagamento de um contrato encerrado"
+            );
+        }
+        pagamento.setDataVencimento(pagamentoModel.getDataVencimento());
+        pagamento.setValor(pagamentoModel.getValor());
+
+        return pagamentoService.save(pagamento);
+    }
+
     @Transactional
     public void pagamentoDelete(Long id) {
         var pagamentoOptional= pagamentoService.findById(id);

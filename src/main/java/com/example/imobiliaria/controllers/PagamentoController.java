@@ -62,4 +62,12 @@ public class PagamentoController {
         imobiliariaFacade.pagamentoDelete(id);
         return ResponseEntity.status(HttpStatus.OK).body("Pagamento deleted successfully");
     }
+
+    // Atualizar pagamento
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updatePagamento(@PathVariable Long id, @RequestBody @Valid PagamentoDto pagamentoDto) {
+        PagamentoModel pagamentoModel = pagamentoDto.toModel();
+        PagamentoModel pagamentoAtualizado =imobiliariaFacade.pagamentoUpdate(id, pagamentoModel);
+        return ResponseEntity.status(HttpStatus.OK).body(pagamentoAtualizado);
+    }
 }
