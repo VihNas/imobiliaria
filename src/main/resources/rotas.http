@@ -302,3 +302,14 @@ Content-Type: application/json
   }
 }
 
+### Buscar pagamento existente por ID
+GET http://localhost:8080/v1/pagamento/2
+
+### Buscar pagamento inexistente
+GET http://localhost:8080/v1/pagamento/999
+
+### Listar todos os pagamentos
+GET http://localhost:8080/v1/pagamento
+
+### Listar pagamentos com paginação
+GET http://localhost:8080/v1/pagamento?size=2&page=0

@@ -4,17 +4,22 @@ import com.example.imobiliaria.dtos.PagamentoDto;
 import com.example.imobiliaria.models.PagamentoModel;
 import com.example.imobiliaria.services.ImobiliariaFacade;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @CrossOrigin(origins = "*", maxAge = 3600)
 @RequestMapping("/v1/pagamento")
 public class PagamentoController {
+
     private final ImobiliariaFacade imobiliariaFacade;
     public PagamentoController(ImobiliariaFacade imobiliariaFacade) {
-        this.imobiliariaFacade= imobiliariaFacade;
+        this.imobiliariaFacade = imobiliariaFacade;
     }
 
     // Cadastrar pagamento
@@ -24,5 +29,23 @@ public class PagamentoController {
         PagamentoModel pagamentoSalvo = imobiliariaFacade.pagamentoSave(pagamentoModel);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(pagamentoSalvo);
+    }
+
+    // Buscar pagamento por id
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getPagamentoById(@PathVariable Long id) {
+        var pagamento= imobiliariaFacade.pagamentoFindById(id);
+        if (pagamento.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pagamento não encontrado.");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(pagamento.get());
+    }
+
+    // Listar pagamentos
+    @GetMapping
+    public ResponseEntity<Object> getAllPagamentos(
+            @PageableDefault(page = 0, size= 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {
+        var pagamentos = imobiliariaFacade.pagamentoFindAll(pageable);
+        return ResponseEntity.status(HttpStatus.OK).body(pagamentos);
     }
 }
