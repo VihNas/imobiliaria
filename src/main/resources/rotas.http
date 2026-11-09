@@ -223,6 +223,12 @@ Content-Type: application/json
 ### Consultar imóvel para conferir se ficou ALUGADO
 GET http://localhost:8080/v1/imovel/1
 
+### Tentar excluir contrato ativo (409)
+DELETE http://localhost:8080/v1/contrato/1
+
+### Tentar excluir contrato inexistente (404)
+DELETE http://localhost:8080/v1/contrato/999
+
 ### Tentar cadastrar outro contrato para o imóvel alugado (409)
 POST http://localhost:8080/v1/contrato
 Content-Type: application/json
@@ -402,6 +408,21 @@ GET http://localhost:8080/v1/pagamento
 ### Listar pagamentos com paginação
 GET http://localhost:8080/v1/pagamento?size=2&page=0
 
+### Atualizar pagamento pendente (200)
+PUT http://localhost:8080/v1/pagamento/1
+Content-Type: application/json
+
+{
+  "dataVencimento": "2027-07-10",
+  "dataPagamento": null,
+  "valor": 1800.00,
+  "multa": 0.00,
+  "status": "PENDENTE",
+  "contrato": {
+    "id": 1
+  }
+}
+
 ### Registrar pagamento em dia
 PUT http://localhost:8080/v1/pagamento/1/registrar
 
@@ -450,13 +471,16 @@ DELETE http://localhost:8080/v1/pagamento/1
 ### Tentar excluir pagamento inexistente (404)
 DELETE http://localhost:8080/v1/pagamento/999
 
-### Excluir pagamento pendente (200)
+### Excluir pagamento pendente
 DELETE http://localhost:8080/v1/pagamento/3
 
 
 ### 5 - ENCERRAMENTO DE CONTRATO
-### Encerrar contrato (200)
+### Encerrar contrato
 PUT http://localhost:8080/v1/contrato/1/encerrar
+
+### Tentar excluir contrato encerrado que possui pagamentos (409)
+DELETE http://localhost:8080/v1/contrato/1
 
 ### Consultar imóvel para conferir se voltou disponivel
 GET http://localhost:8080/v1/imovel/1
@@ -482,7 +506,35 @@ Content-Type: application/json
   }
 }
 
-### 6 - EXCLUSÕES
+### 6 - EXCLUSÃO DE CONTRATOS
+
+### Cadastrar contrato sem pagamentos
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2028-01-01",
+  "dataFim": "2028-12-01",
+  "valor": 1600.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 2
+  }
+}
+
+### Listar contratos para conferir o ID criado
+GET http://localhost:8080/v1/contrato
+
+### Encerrar o segundo contrato
+PUT http://localhost:8080/v1/contrato/2/encerrar
+
+### Excluir contrato encerrado sem pagamentos (200)
+DELETE http://localhost:8080/v1/contrato/2
+
+### 7 - EXCLUSÕES
 ### Excluir imóvel disponível (200)
 DELETE http://localhost:8080/v1/imovel/3
 
