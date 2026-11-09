@@ -17,7 +17,8 @@ public class ImobiliariaExceptionHandler extends ResponseEntityExceptionHandler 
             ConflitoVigenciaException.class,
             ImovelIndisponivelException.class,
             ContratoEncerradoException.class,
-            PagamentoJaRealizadoException.class
+            PagamentoJaRealizadoException.class,
+            ImovelAlugadoException.class
     })
     public ResponseEntity<StandardErrorMessageDto> handleConflictException(RuntimeException e) {
         StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.CONFLICT.value(), e.getMessage()
