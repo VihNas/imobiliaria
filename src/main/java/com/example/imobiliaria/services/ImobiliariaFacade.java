@@ -180,8 +180,18 @@ public class ImobiliariaFacade {
         pagamento.setStatus(StatusPagamentoEnum.PAGO);
         return pagamentoService.save(pagamento);
     }
-    public void pagamentoDelete(PagamentoModel pagamentoModel) {
-        pagamentoService.delete(pagamentoModel);
+
+    @Transactional
+    public void pagamentoDelete(Long id) {
+        var pagamentoOptional= pagamentoService.findById(id);
+        if (pagamentoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pagamento não encontrado.");
+        }
+        var pagamento = pagamentoOptional.get();
+        if (pagamento.getStatus() == StatusPagamentoEnum.PAGO) {
+            throw new PagamentoJaRealizadoException("Não é possível excluir um pagamento que já foi realizado");
+        }
+        pagamentoService.delete(pagamento);
     }
     public Page<PagamentoModel> pagamentoFindAll(Pageable pageable) {
         return pagamentoService.findAll(pageable);
