@@ -65,11 +65,7 @@ public class ImovelController {
     // Deletar imóvel
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deleteImovel(@PathVariable Long id) {
-        var imovelOptional= imobiliariaFacade.imovelFindById(id);
-        if (imovelOptional.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel not found");
-        }
-        imobiliariaFacade.imovelDelete(imovelOptional.get());
+        imobiliariaFacade.imovelDelete(id);
         return ResponseEntity.status(HttpStatus.OK).body("Imóvel deleted successfully");
     }
 }

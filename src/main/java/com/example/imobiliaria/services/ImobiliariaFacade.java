@@ -50,8 +50,18 @@ public class ImobiliariaFacade {
     public ImovelModel imovelSave(ImovelModel imovelModel) {
         return imovelService.save(imovelModel);
     }
-    public void imovelDelete(ImovelModel imovelModel) {
-        imovelService.delete(imovelModel);
+
+    @Transactional
+    public void imovelDelete(Long id) {
+        var imovelOptional = imovelService.findById(id);
+        if (imovelOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel não encontrado.");
+        }
+        ImovelModel imovel = imovelOptional.get();
+        if (imovel.getStatus() == StatusImovelEnum.ALUGADO) {
+            throw new ImovelAlugadoException("Não é possível excluir um imóvel que está alugado.");
+        }
+        imovelService.delete(imovel);
     }
     public Page<ImovelModel> imovelFindAll(Pageable pageable) {
         return imovelService.findAll(pageable);
