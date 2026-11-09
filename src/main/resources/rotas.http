@@ -3,11 +3,11 @@ POST http://localhost:8080/v1/cliente
 Content-Type: application/json
 
 {
-  "name": "Naomi",
-  "documento": "12234567890",
+  "name": "Penny",
+  "documento": "12334567890",
   "tipoPessoa": "PESSOA_FISICA",
-  "endereco": "Rua das Flores, 133",
-  "telefone": "67999999998"
+  "endereco": "Rua da Flor, 155",
+  "telefone": "67999999997"
 }
 
 ### Cadastrar cliente para ser inquilino
@@ -90,12 +90,12 @@ POST http://localhost:8080/v1/imovel
 Content-Type: application/json
 
 {
-  "endereco": "Rua das Palmeiras, 100",
+  "endereco": "Rua das Perolas, 111",
   "tipoImovel": "Casa",
-  "valor": 1500.00,
+  "valor": 1900.00,
   "status": "DISPONIVEL",
   "proprietario": {
-    "id": 1
+    "id": 5
   }
 }
 
@@ -391,3 +391,13 @@ Content-Type: application/json
     "id": 4
   }
 }
+
+
+### Tentar excluir imóvel alugado
+DELETE http://localhost:8080/v1/imovel/4
+
+### Tentar excluir imóvel inexistente
+DELETE http://localhost:8080/v1/imovel/999
+
+### Excluir imóvel disponível
+DELETE http://localhost:8080/v1/imovel/5
