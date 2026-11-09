@@ -54,4 +54,11 @@ public class ContratoController {
         ContratoModel contratoEncerrado = imobiliariaFacade.contratoEncerrar(id);
         return ResponseEntity.status(HttpStatus.OK).body(contratoEncerrado);
     }
+
+    // Deletar contrato
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Object> deleteContrato(@PathVariable Long id) {
+        imobiliariaFacade.contratoDelete(id);
+        return ResponseEntity.status(HttpStatus.OK).body("Contrato deleted successfully");
+    }
 }

@@ -132,8 +132,25 @@ public class ImobiliariaFacade {
         imovelService.save(imovel);
         return contratoSalvo;
     }
-    public void contratoDelete(ContratoModel contratoModel) {
-        contratoService.delete(contratoModel);
+
+    // Deletar contrato
+    @Transactional
+    public void contratoDelete(Long id) {
+        var contratoOptional = contratoService.findById(id);
+        if (contratoOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Contrato não encontrado");
+        }
+
+        var contrato = contratoOptional.get();
+        if (contrato.getStatus()== StatusContratoEnum.ATIVO) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir um contrato ativo");
+        }
+
+        if (!contrato.getPagamentos().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir um contrato que possui pagamentos vinculados");
+        }
+
+        contratoService.delete(contrato);
     }
     public Page<ContratoModel> contratoFindAll(Pageable pageable) {
         return contratoService.findAll(pageable);
