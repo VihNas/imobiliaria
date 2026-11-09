@@ -55,4 +55,11 @@ public class PagamentoController {
         PagamentoModel pagamento = imobiliariaFacade.pagamentoRegistrar(id);
         return ResponseEntity.status(HttpStatus.OK).body(pagamento);
     }
+
+    // Deletar pagamento
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Object> deletePagamento(@PathVariable Long id) {
+        imobiliariaFacade.pagamentoDelete(id);
+        return ResponseEntity.status(HttpStatus.OK).body("Pagamento deleted successfully");
+    }
 }
