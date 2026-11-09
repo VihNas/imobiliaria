@@ -1,6 +1,7 @@
 
 package com.example.imobiliaria.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -47,7 +48,7 @@ public class ClienteModel implements Serializable {
     @OneToMany(mappedBy = "proprietario", fetch = FetchType.LAZY)
     private List<ImovelModel> imoveis;
 
-    @JsonIgnoreProperties("inquilino")
+    @JsonIgnore
     @OneToMany(mappedBy = "inquilino", fetch = FetchType.LAZY)
     private List<ContratoModel> contratos;
 }

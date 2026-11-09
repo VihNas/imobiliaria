@@ -285,3 +285,20 @@ Content-Type: application/json
 ### Tentar encerrar contrato inexistente
 PUT http://localhost:8080/v1/contrato/999/encerrar
 Content-Type: application/json
+
+
+### Cadastrar pagamento
+POST http://localhost:8080/v1/pagamento
+Content-Type: application/json
+
+{
+  "dataVencimento": "2026-12-10",
+  "dataPagamento": null,
+  "valor": 1500.00,
+  "multa": 0.00,
+  "status": "PENDENTE",
+  "contrato": {
+    "id": 4
+  }
+}
+
