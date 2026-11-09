@@ -1,13 +1,14 @@
+### 1 - CLIENTES
 ### Cadastro de cliente
 POST http://localhost:8080/v1/cliente
 Content-Type: application/json
 
 {
-  "name": "Penny",
-  "documento": "12334567890",
+  "name": "Theo",
+  "documento": "12344567890",
   "tipoPessoa": "PESSOA_FISICA",
-  "endereco": "Rua da Flor, 155",
-  "telefone": "67999999997"
+  "endereco": "Rua Azul, 321",
+  "telefone": "67999999987"
 }
 
 ### Cadastrar cliente para ser inquilino
@@ -22,46 +23,62 @@ Content-Type: application/json
   "telefone": "67999999999"
 }
 
+### Cadastrar cliente descartável
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "Carlos",
+  "documento": "33344455566",
+  "tipoPessoa": "PESSOA_FISICA",
+  "endereco": "Rua Verde, 50",
+  "telefone": "67999999111"
+}
+
 ### Cadastro duplicado
 POST http://localhost:8080/v1/cliente
 Content-Type: application/json
 
 {
-  "name": "Vitória",
-  "documento": "12345678901",
+  "name": "Theo",
+  "documento": "12344567890",
   "tipoPessoa": "PESSOA_FISICA",
-  "endereco": "Rua das Flores, 123",
-  "telefone": "67999999999"
+  "endereco": "Rua Azul, 321",
+  "telefone": "67999999987"
+}
+
+### Cadastro sem endereço e telefone (400)
+POST http://localhost:8080/v1/cliente
+Content-Type: application/json
+
+{
+  "name": "Ana",
+  "documento": "77788899900",
+  "tipoPessoa": "PESSOA_FISICA"
 }
 
 ### Busca cliente pelo ID
 GET http://localhost:8080/v1/cliente/1
-Content-Type: application/json
 
-### Busca cliente inexistente (erro 404)
+### Busca cliente inexistente
 GET http://localhost:8080/v1/cliente/999
-Content-Type: application/json
 
 ### Lista todos os clientes
 GET http://localhost:8080/v1/cliente
-Content-Type: application/json
-
 
 ### Lista clientes com 2 registros por página
 GET http://localhost:8080/v1/cliente?size=2&page=0
-Content-Type: application/json
-
 
 ### Atualizar cliente 1
 PUT http://localhost:8080/v1/cliente/1
 Content-Type: application/json
 
 {
-  "name": "Vitória",
-  "documento": "12345678901",
+  "name": "Theo",
+  "documento": "12344567890",
   "tipoPessoa": "PESSOA_FISICA",
-  "endereco": "Rua Verde, 341",
-  "telefone": "67988888888"
+  "endereco": "Rua Azul, 321",
+  "telefone": "67999999986"
 }
 
 ### Atualizar cliente inexistente
@@ -70,22 +87,29 @@ Content-Type: application/json
 
 {
   "name": "Rafaela",
-  "documento": "12345678901",
+  "documento": "55566677788",
   "tipoPessoa": "PESSOA_FISICA",
   "endereco": "Rua Nova, 456",
   "telefone": "67988888888"
 }
 
-### Deletar cliente
-DELETE http://localhost:8080/v1/cliente/2
 
+### 2 - IMÓVEIS
+### Cadastrar imóvel
+POST http://localhost:8080/v1/imovel
+Content-Type: application/json
 
-### Deletar cliente inexistente
-DELETE http://localhost:8080/v1/cliente/333
+{
+  "endereco": "Rua das Palavras, 132",
+  "tipoImovel": "Casa",
+  "valor": 1550.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
 
-
-
-### Cadastrar imovel
+### Cadastrar imóvel para teste de autolocação
 POST http://localhost:8080/v1/imovel
 Content-Type: application/json
 
@@ -95,7 +119,21 @@ Content-Type: application/json
   "valor": 1900.00,
   "status": "DISPONIVEL",
   "proprietario": {
-    "id": 5
+    "id": 1
+  }
+}
+
+### Cadastrar imóvel descartável
+POST http://localhost:8080/v1/imovel
+Content-Type: application/json
+
+{
+  "endereco": "Rua das Flores, 300",
+  "tipoImovel": "Casa",
+  "valor": 1200.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
   }
 }
 
@@ -104,16 +142,16 @@ POST http://localhost:8080/v1/imovel
 Content-Type: application/json
 
 {
-  "endereco": "Rua das Palmeiras, 100",
+  "endereco": "Rua das Perolas, 111",
   "tipoImovel": "Casa",
-  "valor": 1500.00,
+  "valor": 1900.00,
   "status": "DISPONIVEL",
   "proprietario": {
     "id": 1
   }
 }
 
-###Cadastrar imóvel sem valor
+### Cadastrar imóvel sem valor
 POST http://localhost:8080/v1/imovel
 Content-Type: application/json
 
@@ -126,27 +164,23 @@ Content-Type: application/json
   }
 }
 
-### Buscar imóvel pelo ID
+### Buscar imóvel pelo id
 GET http://localhost:8080/v1/imovel/1
-Content-Type: application/json
 
 ### Buscar imóvel inexistente
 GET http://localhost:8080/v1/imovel/999
-Content-Type: application/json
 
 ### Listar todos os imóveis
 GET http://localhost:8080/v1/imovel
-Content-Type: application/json
-
 
 ### Atualizar imóvel
 PUT http://localhost:8080/v1/imovel/1
 Content-Type: application/json
 
 {
-  "endereco": "Rua das Palmeiras, 100",
+  "endereco": "Rua das Palavras, 132",
   "tipoImovel": "Casa",
-  "valor": 1800.00,
+  "valor": 1700.00,
   "status": "DISPONIVEL",
   "proprietario": {
     "id": 1
@@ -167,33 +201,27 @@ Content-Type: application/json
   }
 }
 
-### Deletar imóvel descartável
-DELETE http://localhost:8080/v1/imovel/1
 
-### Deletar imóvel inexistente
-DELETE http://localhost:8080/v1/imovel/333
-
-
-### Cadastrar contrato válido (201)
+### 3. CONTRATOS
+### Cadastrar contrato válido
 POST http://localhost:8080/v1/contrato
 Content-Type: application/json
 
 {
   "dataInicio": "2026-11-10",
   "dataFim": "2027-11-10",
-  "valor": 1500.00,
+  "valor": 1600.00,
   "status": "ATIVO",
   "inquilino": {
-    "id": 4
+    "id": 2
   },
   "imovel": {
-    "id": 4
+    "id": 1
   }
 }
 
-### Consultar imóvel 4 para conferir se ficou ALUGADO
-GET http://localhost:8080/v1/imovel/4
-Content-Type: application/json
+### Consultar imóvel para conferir se ficou ALUGADO
+GET http://localhost:8080/v1/imovel/1
 
 ### Tentar cadastrar outro contrato para o imóvel alugado (409)
 POST http://localhost:8080/v1/contrato
@@ -208,10 +236,9 @@ Content-Type: application/json
     "id": 2
   },
   "imovel": {
-    "id": 4
+    "id": 1
   }
 }
-
 
 ### Tentar alugar o próprio imóvel (422)
 POST http://localhost:8080/v1/contrato
@@ -220,13 +247,13 @@ Content-Type: application/json
 {
   "dataInicio": "2027-12-01",
   "dataFim": "2028-12-01",
-  "valor": 1500.00,
+  "valor": 2000.00,
   "status": "ATIVO",
   "inquilino": {
     "id": 1
   },
   "imovel": {
-    "id": 4
+    "id": 2
   }
 }
 
@@ -247,65 +274,126 @@ Content-Type: application/json
   }
 }
 
-### Buscar inquilino pelo ID
-GET http://localhost:8080/v1/cliente/2
+### Criar contrato com datas iguais(400)
+POST http://localhost:8080/v1/contrato
 Content-Type: application/json
 
+{
+  "dataInicio": "2026-12-10",
+  "dataFim": "2026-12-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
 
-### Buscar contrato pelo ID
-GET http://localhost:8080/v1/contrato/3
+### Criar contrato com data fim anterior (400)
+POST http://localhost:8080/v1/contrato
 Content-Type: application/json
 
+{
+  "dataInicio": "2026-12-10",
+  "dataFim": "2026-11-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
 
-### Buscar contrato inexistente
+### Buscar contrato pelo id
+GET http://localhost:8080/v1/contrato/1
+
+### Buscar contrato inexistente (404)
 GET http://localhost:8080/v1/contrato/999
-Content-Type: application/json
 
 ### Listar todos os contratos
 GET http://localhost:8080/v1/contrato
-Content-Type: application/json
 
 ### Listar contratos com 2 registros por página
 GET http://localhost:8080/v1/contrato?size=2&page=0
+
+### Tentar excluir imóvel alugado (409)
+DELETE http://localhost:8080/v1/imovel/1
+
+
+### CONFLITO DE VIGÊNCIA
+### Alterar imóvel para DISPONIVEL para testar conflito de vigência
+PUT http://localhost:8080/v1/imovel/1
 Content-Type: application/json
 
+{
+  "endereco": "Rua das Palavras, 132",
+  "tipoImovel": "Casa",
+  "valor": 1550.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
 
-### Encerrar contrato
-PUT http://localhost:8080/v1/contrato/3/encerrar
+### Tentar cadastrar contrato com período conflitante (409)
+POST http://localhost:8080/v1/contrato
 Content-Type: application/json
 
-### Consultar imóvel para conferir se voltou a DISPONIVEL
-GET http://localhost:8080/v1/imovel/4
+{
+  "dataInicio": "2027-01-10",
+  "dataFim": "2027-12-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
+
+### Devolver imóvel para ALUGADO
+PUT http://localhost:8080/v1/imovel/1
 Content-Type: application/json
 
-### Tentar encerrar novamente o mesmo contrato
-PUT http://localhost:8080/v1/contrato/3/encerrar
-Content-Type: application/json
+{
+  "endereco": "Rua das Palavras, 132",
+  "tipoImovel": "Casa",
+  "valor": 1550.00,
+  "status": "ALUGADO",
+  "proprietario": {
+    "id": 1
+  }
+}
 
-### Tentar encerrar contrato inexistente
-PUT http://localhost:8080/v1/contrato/999/encerrar
-Content-Type: application/json
+### Conferir que o imóvel 1 está ALUGADO
+GET http://localhost:8080/v1/imovel/1
 
 
-### Cadastrar pagamento
+### 4 - PAGAMENTOS
+### Cadastrar pagamento em dia
 POST http://localhost:8080/v1/pagamento
 Content-Type: application/json
 
 {
-  "dataVencimento": "2026-12-10",
+  "dataVencimento": "2027-06-10",
   "dataPagamento": null,
   "valor": 1500.00,
   "multa": 0.00,
   "status": "PENDENTE",
   "contrato": {
-    "id": 4
+    "id": 1
   }
 }
 
-### Buscar pagamento existente por ID
-GET http://localhost:8080/v1/pagamento/2
+### Buscar pagamento existente por id
+GET http://localhost:8080/v1/pagamento/1
 
-### Buscar pagamento inexistente
+### Buscar pagamento inexistente (404)
 GET http://localhost:8080/v1/pagamento/999
 
 ### Listar todos os pagamentos
@@ -314,18 +402,14 @@ GET http://localhost:8080/v1/pagamento
 ### Listar pagamentos com paginação
 GET http://localhost:8080/v1/pagamento?size=2&page=0
 
-
 ### Registrar pagamento em dia
-PUT http://localhost:8080/v1/pagamento/2/registrar
+PUT http://localhost:8080/v1/pagamento/1/registrar
 
-### Tentar registrar pagamento já pago
-PUT http://localhost:8080/v1/pagamento/2/registrar
+### Tentar registrar pagamento já pago (409)
+PUT http://localhost:8080/v1/pagamento/1/registrar
 
-### Registrar pagamento inexistente
+### Registrar pagamento inexistente (404)
 PUT http://localhost:8080/v1/pagamento/999/registrar
-
-### Registrar pagamento atrasado e verificar multa de 2%
-PUT http://localhost:8080/v1/pagamento/3/registrar
 
 ### Cadastrar pagamento atrasado
 POST http://localhost:8080/v1/pagamento
@@ -338,11 +422,52 @@ Content-Type: application/json
   "multa": 0.00,
   "status": "PENDENTE",
   "contrato": {
-    "id": 4
+    "id": 1
   }
 }
 
-### Tentar cadastrar pagamento em contrato encerrado
+### Registrar pagamento atrasado e verificar multa de 2% (30.00)
+PUT http://localhost:8080/v1/pagamento/2/registrar
+
+### Cadastrar pagamento pendente para teste de exclusão
+POST http://localhost:8080/v1/pagamento
+Content-Type: application/json
+
+{
+  "dataVencimento": "2027-06-10",
+  "dataPagamento": null,
+  "valor": 1500.00,
+  "multa": 0.00,
+  "status": "PENDENTE",
+  "contrato": {
+    "id": 1
+  }
+}
+
+### Tentar excluir pagamento já realizado (409)
+DELETE http://localhost:8080/v1/pagamento/1
+
+### Tentar excluir pagamento inexistente (404)
+DELETE http://localhost:8080/v1/pagamento/999
+
+### Excluir pagamento pendente (200)
+DELETE http://localhost:8080/v1/pagamento/3
+
+
+### 5 - ENCERRAMENTO DE CONTRATO
+### Encerrar contrato (200)
+PUT http://localhost:8080/v1/contrato/1/encerrar
+
+### Consultar imóvel para conferir se voltou disponivel
+GET http://localhost:8080/v1/imovel/1
+
+### Tentar encerrar novamente o mesmo contrato (409)
+PUT http://localhost:8080/v1/contrato/1/encerrar
+
+### Tentar encerrar contrato inexistente (404)
+PUT http://localhost:8080/v1/contrato/999/encerrar
+
+### Tentar cadastrar pagamento em contrato encerrado (409)
 POST http://localhost:8080/v1/pagamento
 Content-Type: application/json
 
@@ -353,51 +478,19 @@ Content-Type: application/json
   "multa": 0.00,
   "status": "PENDENTE",
   "contrato": {
-    "id": 3
+    "id": 1
   }
 }
 
+### 6 - EXCLUSÕES
+### Excluir imóvel disponível (200)
+DELETE http://localhost:8080/v1/imovel/3
 
-### Criar contrato com datas iguais
-POST http://localhost:8080/v1/contrato
-Content-Type: application/json
-
-{
-  "dataInicio": "2026-12-10",
-  "dataFim": "2026-12-10",
-  "valor": 1500.00,
-  "status": "ATIVO",
-  "inquilino": {
-    "id": 4
-  },
-  "imovel": {
-    "id": 4
-  }
-}
-
-### Criar contrato com data fim anterior
-POST http://localhost:8080/v1/contrato
-Content-Type: application/json
-
-{
-  "dataInicio": "2026-12-10",
-  "dataFim": "2026-11-10",
-  "valor": 1500.00,
-  "status": "ATIVO",
-  "inquilino": {
-    "id": 4
-  },
-  "imovel": {
-    "id": 4
-  }
-}
-
-
-### Tentar excluir imóvel alugado
-DELETE http://localhost:8080/v1/imovel/4
-
-### Tentar excluir imóvel inexistente
+### Tentar excluir imóvel inexistente (404)
 DELETE http://localhost:8080/v1/imovel/999
 
-### Excluir imóvel disponível
-DELETE http://localhost:8080/v1/imovel/5
+### Excluir cliente descartável (200)
+DELETE http://localhost:8080/v1/cliente/3
+
+### Tentar deletar cliente inexistente (404)
+DELETE http://localhost:8080/v1/cliente/999
