@@ -12,23 +12,23 @@ import java.util.Date;
 
 @ControllerAdvice
 public class ImobiliariaExceptionHandler extends ResponseEntityExceptionHandler {
-    //Essas exceções usam 409 pq representam conflitos com os dados ou estados atuais
     @ExceptionHandler({
             AlreadyExistsException.class,
             ConflitoVigenciaException.class,
             ImovelIndisponivelException.class,
             ContratoEncerradoException.class,
-            PagamentoJaRealizadoException.class
+            PagamentoJaRealizadoException.class,
+            PeriodoInvalidoException.class
     })
     public ResponseEntity<StandardErrorMessageDto> handleConflictException(RuntimeException e) {
         StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.CONFLICT.value(), e.getMessage());
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
-    //trata a tentativa de autolocação(422)
+
+    // Trata a tentativa de autolocação
     @ExceptionHandler(AutolocacaoException.class)
     public ResponseEntity<StandardErrorMessageDto> handleAutolocacaoException(AutolocacaoException e) {
         StandardErrorMessageDto error = new StandardErrorMessageDto(new Date(), HttpStatus.UNPROCESSABLE_ENTITY.value(), e.getMessage());
-        //retorna 422, pq indica que uma regra de negócio foi violada
         return new ResponseEntity<>(error, HttpStatus.UNPROCESSABLE_ENTITY);
     }
 }

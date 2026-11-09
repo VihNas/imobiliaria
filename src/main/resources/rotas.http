@@ -356,3 +356,38 @@ Content-Type: application/json
     "id": 3
   }
 }
+
+
+### Criar contrato com datas iguais
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-12-10",
+  "dataFim": "2026-12-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 4
+  },
+  "imovel": {
+    "id": 4
+  }
+}
+
+### Criar contrato com data fim anterior
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-12-10",
+  "dataFim": "2026-11-10",
+  "valor": 1500.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 4
+  },
+  "imovel": {
+    "id": 4
+  }
+}

@@ -63,6 +63,10 @@ public class ImobiliariaFacade {
     //Contrato
     @Transactional
     public ContratoModel contratoSave(ContratoModel contratoModel) {
+        if (!contratoModel.getDataFim().isAfter(contratoModel.getDataInicio())) {
+            throw new PeriodoInvalidoException("A data de fim deve ser posterior à data de início do contrato.");
+        }
+
         var imovelOptional = imovelService.findById(contratoModel.getImovel().getId());
         if (imovelOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel not found.");
