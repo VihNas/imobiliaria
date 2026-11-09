@@ -48,4 +48,11 @@ public class PagamentoController {
         var pagamentos = imobiliariaFacade.pagamentoFindAll(pageable);
         return ResponseEntity.status(HttpStatus.OK).body(pagamentos);
     }
+
+    // Registrar o pagamento
+    @PutMapping("/{id}/registrar")
+    public ResponseEntity<Object> registrarPagamento(@PathVariable Long id) {
+        PagamentoModel pagamento = imobiliariaFacade.pagamentoRegistrar(id);
+        return ResponseEntity.status(HttpStatus.OK).body(pagamento);
+    }
 }

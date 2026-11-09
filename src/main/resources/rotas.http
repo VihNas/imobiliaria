@@ -313,3 +313,46 @@ GET http://localhost:8080/v1/pagamento
 
 ### Listar pagamentos com paginação
 GET http://localhost:8080/v1/pagamento?size=2&page=0
+
+
+### Registrar pagamento em dia
+PUT http://localhost:8080/v1/pagamento/2/registrar
+
+### Tentar registrar pagamento já pago
+PUT http://localhost:8080/v1/pagamento/2/registrar
+
+### Registrar pagamento inexistente
+PUT http://localhost:8080/v1/pagamento/999/registrar
+
+### Registrar pagamento atrasado e verificar multa de 2%
+PUT http://localhost:8080/v1/pagamento/3/registrar
+
+### Cadastrar pagamento atrasado
+POST http://localhost:8080/v1/pagamento
+Content-Type: application/json
+
+{
+  "dataVencimento": "2026-01-10",
+  "dataPagamento": null,
+  "valor": 1500.00,
+  "multa": 0.00,
+  "status": "PENDENTE",
+  "contrato": {
+    "id": 4
+  }
+}
+
+### Tentar cadastrar pagamento em contrato encerrado
+POST http://localhost:8080/v1/pagamento
+Content-Type: application/json
+
+{
+  "dataVencimento": "2026-12-10",
+  "dataPagamento": null,
+  "valor": 1500.00,
+  "multa": 0.00,
+  "status": "PENDENTE",
+  "contrato": {
+    "id": 3
+  }
+}
