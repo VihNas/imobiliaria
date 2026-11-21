@@ -1,3 +1,4 @@
+
 package com.example.imobiliaria.services;
 
 import com.example.imobiliaria.models.ContratoModel;
@@ -38,7 +39,24 @@ public class ContratoService {
         return contratoRepository.findById(id);
     }
 
-    public boolean existsConflitoVigencia(Long imovelId, StatusContratoEnum status, LocalDate dataFim, LocalDate dataInicio) {
-        return contratoRepository.existsByImovelIdAndStatusAndDataInicioLessThanEqualAndDataFimGreaterThanEqual(imovelId, status, dataFim, dataInicio);
+    public boolean existsConflitoVigencia(
+            Long imovelId,
+            StatusContratoEnum status,
+            LocalDate dataFim,
+            LocalDate dataInicio) {
+
+        return contratoRepository.existsByImovelIdAndStatusAndDataInicioLessThanEqualAndDataFimGreaterThanEqual(
+                imovelId, status, dataFim, dataInicio);
+    }
+
+    public boolean existsConflitoVigenciaIgnorandoContrato(
+            Long imovelId,
+            StatusContratoEnum status,
+            LocalDate dataFim,
+            LocalDate dataInicio,
+            Long id) {
+
+        return contratoRepository.existsByImovelIdAndStatusAndDataInicioLessThanEqualAndDataFimGreaterThanEqualAndIdNot(
+                imovelId, status, dataFim, dataInicio, id);
     }
 }

@@ -64,11 +64,8 @@ public class ClienteController {
     // Deletar cliente
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deleteCliente(@PathVariable Long id) {
-        var clienteOptional= imobiliariaFacade.clienteFindById(id);
-        if (clienteOptional.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente not found");
-        }
-        imobiliariaFacade.clienteDelete(clienteOptional.get());
-        return ResponseEntity.status(HttpStatus.OK).body("Cliente deleted successfully");
+        imobiliariaFacade.clienteDelete(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Cliente deleted successfully");
     }
 }

@@ -36,9 +36,24 @@ public class ImobiliariaFacade {
     public ClienteModel clienteSave(ClienteModel clienteModel) {
         return clienteService.save(clienteModel);
     }
-    public void clienteDelete(ClienteModel clienteModel) {
-        clienteService.delete(clienteModel);
+
+    @Transactional
+    public void clienteDelete(Long id) {
+        var clienteOptional = clienteService.findById(id);
+        if (clienteOptional.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado.");
+        }
+
+        ClienteModel cliente = clienteOptional.get();
+        if (!cliente.getImoveis().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir um cliente que possui imóveis vinculados.");
+        }
+        if (!cliente.getContratos().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir um cliente que possui contratos como inquilino.");
+        }
+        clienteService.delete(cliente);
     }
+
     public Page<ClienteModel> clienteFindAll(Pageable pageable) {
         return clienteService.findAll(pageable);
     }
@@ -51,18 +66,26 @@ public class ImobiliariaFacade {
         return imovelService.save(imovelModel);
     }
 
+
     @Transactional
     public void imovelDelete(Long id) {
         var imovelOptional = imovelService.findById(id);
+
         if (imovelOptional.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Imóvel não encontrado.");
         }
+
         ImovelModel imovel = imovelOptional.get();
         if (imovel.getStatus() == StatusImovelEnum.ALUGADO) {
             throw new ImovelAlugadoException("Não é possível excluir um imóvel que está alugado.");
         }
+
+        if (!imovel.getContratos().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Não é possível excluir um imóvel que possui contratos vinculados.");
+        }
         imovelService.delete(imovel);
     }
+
     public Page<ImovelModel> imovelFindAll(Pageable pageable) {
         return imovelService.findAll(pageable);
     }
@@ -113,6 +136,54 @@ public class ImobiliariaFacade {
 
         return contratoSalvo;
     }
+
+    @Transactional
+    public ContratoModel contratoUpdate(Long id, ContratoModel contratoModel) {
+        var contratoOptional = contratoService.findById(id);
+        if (contratoOptional.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Contrato não encontrado."
+            );
+        }
+        var contrato = contratoOptional.get();
+
+        // Verifica se o contrato está ativo
+        if (contrato.getStatus() != StatusContratoEnum.ATIVO) {
+            throw new ContratoEncerradoException(
+                    "Somente contratos ativos podem ser atualizados."
+            );
+        }
+
+        // Verifica se o período é válido
+        if (!contratoModel.getDataFim().isAfter(contratoModel.getDataInicio())) {
+            throw new PeriodoInvalidoException(
+                    "A data de fim deve ser posterior à data de início do contrato."
+            );
+        }
+
+        // Verifica se existe outro contrato no mesmo período
+        if (contratoService.existsConflitoVigenciaIgnorandoContrato(
+                contrato.getImovel().getId(),
+                StatusContratoEnum.ATIVO,
+                contratoModel.getDataFim(),
+                contratoModel.getDataInicio(),
+                id
+        )) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Já existe outro contrato ativo para este imóvel no período informado."
+            );
+        }
+
+        // Atualiza somente os campos permitidos
+        contrato.setDataInicio(contratoModel.getDataInicio());
+        contrato.setDataFim(contratoModel.getDataFim());
+        contrato.setValor(contratoModel.getValor());
+
+        return contratoService.save(contrato);
+    }
+
     @Transactional
     public ContratoModel contratoEncerrar(Long id) {
         var contratoOptional= contratoService.findById(id);

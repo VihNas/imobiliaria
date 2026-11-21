@@ -48,6 +48,18 @@ public class ContratoController {
         return ResponseEntity.status(HttpStatus.OK).body(imobiliariaFacade.contratoFindAll(pageable));
     }
 
+    // Atualizar contrato
+    @PutMapping("/{id}")
+    public ResponseEntity<Object> updateContrato(
+            @PathVariable Long id,
+            @RequestBody @Valid ContratoDto contratoDto) {
+
+        ContratoModel contratoModel = contratoDto.toModel();
+        ContratoModel contratoAtualizado = imobiliariaFacade.contratoUpdate(id, contratoModel);
+
+        return ResponseEntity.status(HttpStatus.OK).body(contratoAtualizado);
+    }
+
     // Encerrar contrato
     @PutMapping("/{id}/encerrar")
     public ResponseEntity<Object> encerrarContrato(@PathVariable Long id) {
