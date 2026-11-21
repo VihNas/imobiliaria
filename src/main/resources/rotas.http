@@ -326,6 +326,63 @@ GET http://localhost:8080/v1/contrato
 ### Listar contratos com 2 registros por página
 GET http://localhost:8080/v1/contrato?size=2&page=0
 
+### Excluir cliente dono de imóvel (409)
+DELETE http://localhost:8080/v1/cliente/1
+
+### Excluir cliente inquilino (409)
+DELETE http://localhost:8080/v1/cliente/2
+
+### Atualizar contrato ativo (200)
+PUT http://localhost:8080/v1/contrato/1
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-11-10",
+  "dataFim": "2027-10-10",
+  "valor": 1650.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
+
+### Atualizar contrato com data fim anterior à de início (400)
+PUT http://localhost:8080/v1/contrato/1
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-11-10",
+  "dataFim": "2026-10-10",
+  "valor": 1650.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
+
+### Atualizar contrato inexistente (404)
+PUT http://localhost:8080/v1/contrato/999
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-11-10",
+  "dataFim": "2027-10-10",
+  "valor": 1650.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
+
 ### Tentar excluir imóvel alugado (409)
 DELETE http://localhost:8080/v1/imovel/1
 
@@ -479,6 +536,26 @@ DELETE http://localhost:8080/v1/pagamento/3
 ### Encerrar contrato
 PUT http://localhost:8080/v1/contrato/1/encerrar
 
+### Atualizar contrato encerrado (409)
+PUT http://localhost:8080/v1/contrato/1
+Content-Type: application/json
+
+{
+  "dataInicio": "2026-11-10",
+  "dataFim": "2027-10-10",
+  "valor": 1650.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 1
+  }
+}
+
+### Excluir imóvel com contrato encerrado (409)
+DELETE http://localhost:8080/v1/imovel/1
+
 ### Tentar excluir contrato encerrado que possui pagamentos (409)
 DELETE http://localhost:8080/v1/contrato/1
 
@@ -546,3 +623,87 @@ DELETE http://localhost:8080/v1/cliente/3
 
 ### Tentar deletar cliente inexistente (404)
 DELETE http://localhost:8080/v1/cliente/999
+
+
+### 8 - CONFLITO DE VIGÊNCIA NA ATUALIZAÇÃO DE CONTRATO
+### Cadastrar contrato 3 no imóvel 2, período em 2030 (201)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2030-01-01",
+  "dataFim": "2030-12-31",
+  "valor": 1600.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 2
+  }
+}
+
+### Alterar imóvel 2 para DISPONIVEL (o contrato acima o deixou ALUGADO)
+PUT http://localhost:8080/v1/imovel/2
+Content-Type: application/json
+
+{
+  "endereco": "Rua das Perolas, 111",
+  "tipoImovel": "Casa",
+  "valor": 1900.00,
+  "status": "DISPONIVEL",
+  "proprietario": {
+    "id": 1
+  }
+}
+
+### Cadastrar contrato 4 no imóvel 2, período em 2031 (201)
+POST http://localhost:8080/v1/contrato
+Content-Type: application/json
+
+{
+  "dataInicio": "2031-01-01",
+  "dataFim": "2031-12-31",
+  "valor": 1600.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 2
+  }
+}
+
+### Atualizar contrato 3 mudando só o valor, mesmas datas (200 - não conflita consigo mesmo)
+PUT http://localhost:8080/v1/contrato/3
+Content-Type: application/json
+
+{
+  "dataInicio": "2030-01-01",
+  "dataFim": "2030-12-31",
+  "valor": 1750.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 2
+  }
+}
+
+### Atualizar contrato 3 com período que invade o do contrato 4 (409)
+PUT http://localhost:8080/v1/contrato/3
+Content-Type: application/json
+
+{
+  "dataInicio": "2030-06-01",
+  "dataFim": "2031-06-01",
+  "valor": 1750.00,
+  "status": "ATIVO",
+  "inquilino": {
+    "id": 2
+  },
+  "imovel": {
+    "id": 2
+  }
+}
